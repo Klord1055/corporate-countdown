@@ -15,6 +15,8 @@ No setup, extraction, account, installation or internet connection is needed. If
 
 Choose a campaign, read its briefing, then select one of three actions on each of five dates. The choice effects and daily pressure change Liquidity, Stakeholder Confidence, Business Viability and Funding Flexibility. A higher score means more room to respond. Decisions are not timed in real time.
 
+The cover and campaign scenes use retro low-poly 3D artwork. Each briefing introduces a fictional executive you play as.
+
 ## Campaigns and outcomes
 
 - **Blockbuster Inc.** — fictional decision dates September 1–23, 2010; historical Chapter 11 filing September 23, 2010.
