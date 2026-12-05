@@ -8,7 +8,7 @@ The outcomes are fictional short-term scenarios. They do not claim that a crisis
 
 ## Play
 
-For the simplest launch, download and open `Corporate_Countdown.html` in a current desktop or mobile browser. It is a self-contained copy of the game and needs no extraction, server, account, installation or internet connection. To browse or edit the source files, extract the project ZIP and open `index.html`; keep it beside `styles.css`, `scenarios.js`, `engine.js` and `app.js`. Historical source links open only if you choose them.
+For the simplest launch, [download `Corporate_Countdown.html`](https://raw.githubusercontent.com/Klord1055/corporate-countdown/main/Corporate_Countdown.html) (right-click the link and choose **Save link as**), then open the file in a current desktop or mobile browser. It is a self-contained copy of the game and needs no extraction, server, account, installation or internet connection. To browse or edit the source files, extract the project ZIP and open `index.html`; keep it beside `styles.css`, `scenarios.js`, `engine.js` and `app.js`. Historical source links open only if you choose them.
 
 Choose a campaign, read its briefing, then select one of three actions on each of five dates. The choice effects and daily pressure change Liquidity, Stakeholder Confidence, Business Viability and Funding Flexibility. A higher score means more room to respond. Decisions are not timed in real time.
 
