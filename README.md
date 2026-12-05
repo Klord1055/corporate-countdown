@@ -8,7 +8,7 @@ The outcomes are fictional short-term scenarios. They do not claim that a crisis
 
 ## Play
 
-For the simplest launch, [download `Corporate_Countdown.html`](https://raw.githubusercontent.com/Klord1055/corporate-countdown/main/Corporate_Countdown.html) (right-click the link and choose **Save link as**), then open the file in a current desktop or mobile browser. It is a self-contained copy of the game and needs no extraction, server, account, installation or internet connection. To browse or edit the source files, extract the project ZIP and open `index.html`; keep it beside `styles.css`, `scenarios.js`, `engine.js` and `app.js`. Historical source links open only if you choose them.
+For the simplest launch, [download `Corporate_Countdown.html`](https://raw.githubusercontent.com/Klord1055/corporate-countdown/main/Corporate_Countdown.html), then open the file in a current browser. It is a self-contained copy of the game and needs no extraction, server, account, installation or internet connection. To browse or edit the source files, download or clone this repository and open `index.html`; keep it beside `styles.css`, `scenarios.js`, `engine.js` and `app.js`. Historical source links open only if you choose them.
 
 Choose a campaign, read its briefing, then select one of three actions on each of five dates. The choice effects and daily pressure change Liquidity, Stakeholder Confidence, Business Viability and Funding Flexibility. A higher score means more room to respond. Decisions are not timed in real time.
 
@@ -44,7 +44,7 @@ The tests cover scenario structure, independent starting state, choice validatio
 
 ## Files
 
-- `Corporate_Countdown.html` — self-contained, single-file version to open directly
+- `Corporate_Countdown.html` — self-contained, single-file version to open directly; kept in sync with the source by a local test
 - `index.html` — accessible page shell and local script references
 - `styles.css` — responsive finance-editorial interface
 - `scenarios.js` — campaign data and historical source links
@@ -59,9 +59,9 @@ The game uses plain HTML, CSS and JavaScript. It has no backend, API calls, anal
 
 ## Publish the source on GitHub
 
-To publish manually, create a new public repository named `corporate-countdown`, then upload the files and commit them through GitHub’s web interface, or use Git locally after setting that new repository as the remote. Do not upload `.git` internals if using the web interface. No repository, hosting or automation was created by this project session.
+A public source repository is available at [Klord1055/corporate-countdown](https://github.com/Klord1055/corporate-countdown). No license is included, so reuse permissions remain subject to the owner's license choice and applicable third-party rights.
 
-A public source repository does not automatically provide a hosted game URL. GitHub Pages can be evaluated and enabled separately by the repository owner; review its current limits and settings first. This project does not include GitHub Actions, Pages configuration, hosted runners or automatic deployment.
+A public source repository does not automatically provide a hosted game URL. Hosting has not been enabled. To publish a direct playable URL later, the repository owner can review GitHub Pages' current limits and deployment method, then open **Settings → Pages**, choose a publishing source for the `main` branch and repository root, and save. Do this only after approving the hosting and any associated deployment or usage implications. If Pages confirms a successful publication, the expected URL is `https://klord1055.github.io/corporate-countdown/`; until then, use the downloadable standalone HTML file. This repository has no project workflow files or runtime service dependencies.
 
 Suggested post title: “I built a free browser game where you take over companies days before a crisis. Can you change corporate history?”
 
