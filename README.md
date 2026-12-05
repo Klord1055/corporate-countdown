@@ -6,9 +6,12 @@ Corporate Countdown is a short, offline historical counterfactual game. Take fiv
 
 The outcomes are fictional short-term scenarios. They do not claim that a crisis could have been prevented by one decision, and they are not predictions or financial advice. No real company, lender, investor, buyer, depositor or regulator is represented as having agreed to the choices in the game.
 
-## Play
+## Play the full game
 
-For the simplest launch, [download `Corporate_Countdown.html`](https://raw.githubusercontent.com/Klord1055/corporate-countdown/main/Corporate_Countdown.html), then open the file in a current browser. It is a self-contained copy of the game and needs no extraction, server, account, installation or internet connection. To browse or edit the source files, download or clone this repository and open `index.html`; keep it beside `styles.css`, `scenarios.js`, `engine.js` and `app.js`. Historical source links open only if you choose them.
+1. [Download the complete game as one HTML file](https://raw.githubusercontent.com/Klord1055/corporate-countdown/main/Corporate_Countdown.html).
+2. Open `Corporate_Countdown.html` in your browser.
+
+No setup, extraction, account, installation or internet connection is needed. If the link opens as text, use **Save link as** to download the file, then open it. To browse or edit the separate source files, download or clone this repository and open `index.html`. Historical reference links are optional.
 
 Choose a campaign, read its briefing, then select one of three actions on each of five dates. The choice effects and daily pressure change Liquidity, Stakeholder Confidence, Business Viability and Funding Flexibility. A higher score means more room to respond. Decisions are not timed in real time.
 
