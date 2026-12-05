@@ -19,7 +19,7 @@ No setup, extraction, account, installation or internet connection is needed. If
 
 Choose a campaign, read its briefing, then select one of three actions on each of five dates. The choice effects and daily pressure change Liquidity, Stakeholder Confidence, Business Viability and Funding Flexibility. A higher score means more room to respond. Decisions are not timed in real time.
 
-The cover and campaign scenes use retro low-poly 3D artwork. Each briefing introduces a fictional executive you play as. Every ending includes an offline historical debrief with primary source links, practical governance lessons, and a reflection tied to the last decision.
+The cover and campaign scenes use retro low-poly 3D artwork. Each briefing introduces a fictional executive you play as. Every ending includes an offline historical debrief with primary source links, practical governance lessons, and a reflection on the lowest final indicator and the decision that moved it most.
 
 ## Campaigns and outcomes
 
@@ -58,8 +58,10 @@ The tests cover scenario structure, independent starting state, choice validatio
 - `styles.css` — responsive finance-editorial interface
 - `scenarios.js` — campaign data and historical source links
 - `engine.js` — deterministic simulation logic, also exported for CommonJS tests
-- `app.js` — rendering and browser interaction
+- `debriefs.js` — the three historical debriefs, fictional executive profiles and source links
+- `app.js` — rendering, browser interaction and run-specific reflections
 - `tests/engine.test.js` — built-in Node test suite and exhaustive route checker
+- `tests/debriefs.test.js` — checks that all 729 decision sequences show the correct debrief, factual history, indicator reflection and replay controls
 - `SOURCES.md` — historical references and verification notes
 
 ## Offline use, privacy and cost
