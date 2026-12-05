@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="description" content="A short, offline historical counterfactual game about executive decisions under pressure.">
+  <title>Corporate Countdown — A crisis decision game</title>
+  <style>
+:root{--paper:#f3f1eb;--white:#fffefa;--ink:#20231f;--muted:#777b73;--line:#deded5;--green:#215b4b;--lime:#d8ef6b;--warm:#a94b34;--gold:#a17c28;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font-family:var(--sans);font-synthesis:none}body{margin:0;min-width:320px}.topbar{height:74px;padding:0 max(24px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f7f5f0}.wordmark{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:11px;font-weight:760;line-height:1.05;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--green);color:white;font-family:var(--serif);font-size:14px;letter-spacing:-.08em}.top-note{display:flex;align-items:center;gap:9px;color:#6d726a;font-size:10px;font-weight:700;letter-spacing:.12em}.live-dot{width:7px;height:7px;border-radius:50%;background:#a1b94e}.shell{max-width:1160px;min-height:calc(100vh - 150px);margin:0 auto;padding:0 24px 72px}.hero{max-width:780px;padding:74px 0 59px}.eyebrow,.micro-label{font-size:10px;font-weight:760;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}.hero h1,.brief-title,.decision-main h1,.result-head h1{font-family:var(--serif);font-weight:400;letter-spacing:-.045em}.hero h1{font-size:clamp(46px,7vw,78px);line-height:.99;margin:19px 0 19px}.hero h1 em{color:var(--green);font-style:italic}.hero-copy{font-size:17px;line-height:1.65;color:#51564e;max-width:600px}.hero-meta{display:flex;gap:25px;margin-top:26px;color:#72776f;font-size:9px;font-weight:700;letter-spacing:.12em}.hero-meta span+span:before{content:'·';margin-right:25px;color:#a9a99f}.section-heading{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding:25px 0 17px}.section-heading h2{font:400 30px var(--serif);letter-spacing:-.03em;margin:8px 0 0}.section-heading>p{font-size:12px;color:var(--muted);margin:0 0 4px}.campaigns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.campaign-card{background:var(--white);border:1px solid var(--line);padding:21px 21px 18px;min-height:271px;display:flex;flex-direction:column}.card-top,.card-bottom,.panel-title{display:flex;justify-content:space-between;align-items:center}.case-number,.event-chip{font-size:9px;font-weight:700;letter-spacing:.1em;color:#777b73}.event-chip{background:#f0eee8;padding:6px 8px;letter-spacing:.04em}.campaign-card h3{font:400 27px var(--serif);letter-spacing:-.035em;margin:21px 0 2px}.sector{font-size:11px;color:var(--green);margin:0}.card-copy{font-size:12px;line-height:1.55;color:#686d65;margin:15px 0 22px}.card-bottom{margin-top:auto;border-top:1px solid #ebe9e2;padding-top:14px;align-items:center}.card-bottom>div{display:grid;gap:5px}.card-bottom strong{font-size:11px}.micro-label{font-size:8px;color:#757a72}.button{border:0;border-radius:2px;padding:11px 14px;font-family:var(--sans);font-size:11px;font-weight:720;cursor:pointer;transition:background .15s,color .15s,transform .15s}.button:hover{transform:translateY(-1px)}.button:focus-visible,.choice:focus-visible,.text-button:focus-visible,.source-details summary:focus-visible,a:focus-visible{outline:3px solid #82a83c;outline-offset:3px}.button-dark{background:var(--ink);color:white}.button-dark:hover{background:var(--green)}.how-strip{margin-top:40px;display:grid;grid-template-columns:170px 1fr 30px;align-items:center;border-top:1px solid var(--line);padding:18px 0}.how-strip p{font-size:12px;line-height:1.6;color:#676c64;max-width:650px;margin:0}.how-arrow{color:var(--green);font-size:19px}.footer{border-top:1px solid var(--line);padding:18px 24px;text-align:center;color:#81847d;font-size:10px;line-height:1.5}.back-row,.game-top{display:flex;align-items:center;justify-content:space-between;padding:24px 0 15px}.text-button{border:0;padding:7px 0;background:transparent;color:#5f655c;font:650 11px var(--sans);cursor:pointer}.text-button:hover{color:var(--green)}.brief-layout{display:grid;grid-template-columns:minmax(0,720px) 300px;gap:80px;padding:44px 0}.brief-title{font-size:clamp(44px,6vw,64px);line-height:1;margin:14px 0 12px}.brief-sub{color:#666b63;font-size:14px;line-height:1.6;margin-bottom:32px}.brief-box{padding:19px 21px;margin:12px 0;background:var(--white);border:1px solid var(--line)}.brief-box p{font:17px/1.55 var(--serif);margin:10px 0 0}.muted-box{background:#ebe9e1}.muted-box p{font:13px/1.6 var(--sans);color:#4c514a}.disclaimer{border-left:2px solid #a8b872;padding:2px 0 2px 15px;margin:24px 0;color:#656a62}.disclaimer strong{font-size:11px;color:var(--ink)}.disclaimer p{font-size:11px;line-height:1.6;margin:5px 0}.button-accent{background:var(--green);color:#fff}.button-accent:hover{background:#183f35}.button-large{padding:15px 18px;font-size:12px}.brief-aside{padding-top:20px}.timeline-card{background:var(--green);color:white;padding:24px 21px}.timeline-card .micro-label{color:#b8d0a6}.timeline-card>strong{display:block;font:27px var(--serif);margin:16px 0 4px}.event-label{font-size:12px;color:#e0e9d8}.timeline-line{display:flex;justify-content:space-between;align-items:center;margin:29px 0 10px;height:2px;background:#628070}.timeline-line i{width:7px;height:7px;border:1px solid #b3ceaa;background:var(--green);border-radius:50%}.timeline-line i:last-child{background:var(--lime);border-color:var(--lime);width:9px;height:9px}.timeline-caption{font-size:9px;color:#c8d5ca}.aside-note{font-size:11px;line-height:1.65;color:#777b73;margin-top:17px}.game-top{padding-bottom:17px}.company-label{font:20px var(--serif)}.countdown-banner{display:grid;grid-template-columns:1fr 1fr 150px;background:var(--green);color:white;padding:19px 25px;align-items:center}.countdown-banner .micro-label{color:#bed1bd}.countdown-banner>div{display:grid;gap:8px}.countdown-banner strong{font:24px var(--serif)}.countdown strong{font-size:30px}.countdown strong small,.round-count strong small{font:700 9px var(--sans);letter-spacing:.1em;color:#c8d5ca}.round-count{border-left:1px solid #608074;padding-left:23px}.progress-track{height:3px;background:#d4d5ca}.progress-track span{height:100%;display:block;background:var(--lime);transition:width .25s}.decision-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:55px;padding:43px 0}.decision-main h1{font-size:46px;line-height:1.05;margin:13px 0}.decision-prompt{font:16px/1.6 var(--serif);color:#5a5f58;max-width:700px;margin:0 0 26px}.previous-choice{border-left:2px solid #bcc77e;padding:10px 14px;margin:0 0 24px;background:#eaeadd}.previous-choice strong{display:block;font-size:12px;margin:6px 0}.previous-choice p{font-size:11px;color:#646a61;margin:0}.choices-label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 9px}.choices-label>span:last-child{font-size:9px;color:#81847d}.choices{display:grid;gap:8px}.choice{width:100%;display:grid;grid-template-columns:35px 1fr 18px;gap:12px;align-items:center;text-align:left;padding:14px 15px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}.choice:hover{border-color:#789384;background:#f9faf5}.choice-index{align-self:start;font:16px var(--serif);color:#7b846c}.choice-text{display:grid;gap:5px}.choice-text strong{font-size:12px}.choice-text span{font-size:10px;line-height:1.5;color:#6f746c}.choice-arrow{font-size:13px;color:var(--green)}.score-panel{background:var(--white);border:1px solid var(--line);padding:21px 18px;height:max-content}.illustrative{font-size:8px;font-weight:700;letter-spacing:.08em;color:#858980}.score-panel>p{font-size:10px;color:#7a7f77;margin:10px 0 20px}.metric{margin:15px 0}.metric-head{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:#555b53}.metric-head strong,.result-metric strong{font:20px var(--serif)}.metric-head strong small,.result-metric strong small{font:700 8px var(--sans);color:#898d84}.good{color:var(--green)}.watch{color:var(--gold)}.low{color:var(--warm)}.meter{height:5px;background:#e6e6df;margin-top:7px}.meter span{height:100%;display:block;background:var(--green)}.meter span.watch{background:#c09a39}.meter span.low{background:#bf654a}.score-key{border-top:1px solid #e8e7df;margin-top:19px;padding-top:13px;display:grid;gap:8px;color:#747a72;font-size:9px}.score-key span{display:flex;align-items:center;gap:7px}.key-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.key-dot.good{background:var(--green)}.key-dot.watch{background:#c09a39}.key-dot.low{background:#bf654a}.result-head{max-width:820px;padding:54px 0 33px}.result-head h1{font-size:clamp(38px,5.8vw,60px);line-height:1.05;margin:14px 0}.result-head>p{font:16px/1.6 var(--serif);color:#565c54;max-width:720px}.result-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.result-card,.history-card{background:var(--white);border:1px solid var(--line);padding:21px}.result-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;margin-top:15px}.result-metric{padding:13px 0;border-top:1px solid #e9e8e1;display:flex;justify-content:space-between;align-items:center}.result-metric>span{font-size:10px;color:#60665e}.historical-box{background:#efeee8;padding:15px;margin-top:15px}.historical-box p{font-size:10px;line-height:1.55;color:#62675f;margin:7px 0}.historical-box p strong{color:var(--ink)}.history-card ol{list-style:none;margin:15px 0 0;padding:0}.history-card li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:11px 0;border-top:1px solid #e9e8e1}.history-date{font-size:9px;color:#7b8078}.history-card li strong{font-size:10px}.history-card li p{font-size:9px;line-height:1.5;color:#767b73;margin:4px 0 0}.result-actions{display:flex;align-items:center;gap:12px;margin:24px 0}.button-outline{border:1px solid #afb3aa;background:transparent;color:#333832}.button-outline:hover{background:#ebece5}.copy-button{margin-left:auto}.copy-fallback{padding:14px;background:#e9e8e1;margin-bottom:18px}.copy-fallback label{display:block;font-size:11px;margin-bottom:7px}.copy-fallback textarea{width:100%;font:11px/1.5 var(--sans);padding:9px;border:1px solid #c8cac0;background:#fff}.source-details{border-top:1px solid var(--line);padding:16px 0;color:#686d65;font-size:10px}.source-details summary{cursor:pointer;font-weight:700;color:#3f463e}.source-details p{line-height:1.5}.source-details li{margin:7px 0}.source-details a{color:var(--green);overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.campaigns{grid-template-columns:1fr}.campaign-card{min-height:0}.card-copy{max-width:500px}.brief-layout{grid-template-columns:minmax(0,1fr) 230px;gap:25px}.decision-layout{grid-template-columns:minmax(0,1fr) 240px;gap:25px}.result-grid{grid-template-columns:1fr}.campaign-card h3{margin-top:16px}}
+@media(max-width:620px){.topbar{height:62px;padding:0 17px}.top-note{font-size:8px}.shell{padding:0 17px 48px}.hero{padding:52px 0 43px}.hero h1{font-size:51px}.hero-copy{font-size:15px}.hero-meta{gap:11px;font-size:8px}.hero-meta span+span:before{margin-right:11px}.section-heading{display:block}.section-heading h2{font-size:27px}.section-heading>p{margin:10px 0 0}.campaign-card{padding:17px}.how-strip{grid-template-columns:1fr 22px;gap:9px}.how-strip .eyebrow{grid-column:1}.how-strip p{grid-column:1}.how-arrow{grid-column:2;grid-row:1/3}.back-row,.game-top{padding:18px 0 13px}.brief-layout{display:flex;flex-direction:column;padding:25px 0}.brief-title{font-size:47px}.brief-aside{padding-top:0}.timeline-card{padding:19px}.brief-box p{font-size:15px}.countdown-banner{grid-template-columns:1fr 1fr;padding:15px;gap:13px}.countdown-banner strong{font-size:19px}.countdown strong{font-size:24px}.round-count{border-left:0;border-top:1px solid #608074;padding:10px 0 0;grid-column:1/-1;display:flex!important;align-items:center;justify-content:space-between}.decision-layout{display:flex;flex-direction:column-reverse;padding:24px 0;gap:20px}.decision-main h1{font-size:38px}.decision-prompt{font-size:14px}.score-panel{padding:16px}.score-panel>p{margin-bottom:10px}.metric{display:inline-block;width:calc(50% - 9px);vertical-align:top;margin:10px 12px 0 0}.metric:nth-of-type(even){margin-right:0}.metric-head{font-size:9px;gap:4px}.metric-head strong{font-size:17px}.choices-label{align-items:flex-start;flex-direction:column;gap:5px}.choice{grid-template-columns:28px 1fr 14px;padding:12px 11px;gap:8px}.choice-text strong{font-size:11px}.choice-text span{font-size:9px}.result-head{padding:38px 0 23px}.result-head h1{font-size:42px}.result-head>p{font-size:14px}.result-card,.history-card{padding:16px}.result-actions{align-items:stretch;flex-direction:column}.result-actions .button{width:100%}.copy-button{margin:0;text-align:center}.footer{padding:16px 18px}.history-card li{grid-template-columns:43px 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+  <script>
+(function (root) {
+  const scenarios = [
+    {
+      id: 'blockbuster', company: 'Blockbuster Inc.', shortName: 'Blockbuster',
+      sector: 'Video rental · United States', startDate: '2010-09-01',
+      eventDate: '2010-09-23', eventLabel: 'Chapter 11 filing',
+      historicalOutcome: 'On September 23, 2010, Blockbuster Inc. and certain domestic subsidiaries filed for Chapter 11 bankruptcy protection. The filing did not include its non-U.S. operations or legally separate franchisees.',
+      briefing: 'A familiar video-rental model is under pressure as customer habits shift. Debt limits room to maneuver, and cash must cover near-term obligations while stores and other operations keep running. There is no time to build a new streaming business before the deadline.',
+      problem: 'Every move trades immediate liquidity against the chance to keep a smaller, viable business alive.',
+      start: { liquidity: 58, confidence: 54, viability: 56, flexibility: 44 },
+      pressure: [ {liquidity:-3,confidence:-1,viability:-1,flexibility:-1}, {liquidity:-4,confidence:-2,viability:-1,flexibility:-2}, {liquidity:-4,confidence:-2,viability:-2,flexibility:-2}, {liquidity:-5,confidence:-3,viability:-2,flexibility:-2}, {liquidity:-4,confidence:-3,viability:-2,flexibility:-2} ],
+      indicators: { liquidity:'Cash runway', confidence:'Creditor confidence', viability:'Store economics', flexibility:'Funding options' },
+      rounds: [
+        { date:'2010-09-01', title:'Protect the cash runway', prompt:'The company has little room for a long turnaround. Choose how to create breathing room without damaging the operation you need to preserve.', choices:[
+          {title:'Freeze discretionary spending', detail:'Preserves cash quickly, but delays maintenance and marketing.', effects:{liquidity:10,viability:-5,confidence:-1}},
+          {title:'Seek near-term asset proceeds', detail:'A hypothetical sale process could bring cash, though timing and price are uncertain.', effects:{liquidity:6,confidence:1,flexibility:-3}, flags:['assetProcess']},
+          {title:'Keep operations steady', detail:'Protects customer service and store revenue, at the cost of a faster cash drain.', effects:{liquidity:-4,viability:4,confidence:2}}
+        ]},
+        { date:'2010-09-06', title:'Open lender talks', prompt:'The debt burden narrows the available options. Lenders have not committed to any proposal; the terms and timing remain uncertain.', choices:[
+          {title:'Request a short standstill', detail:'Asks creditors to pause enforcement while a plan is prepared; agreement is not guaranteed.', effects:{liquidity:2,confidence:5,flexibility:5}, flags:['standstill']},
+          {title:'Seek a bridge facility', detail:'Could add short-term cash if secured and approved, but may consume valuable collateral.', effects:{liquidity:8,confidence:-3,flexibility:-7}, flags:['bridge']},
+          {title:'Negotiate a formal restructuring', detail:'Starts difficult negotiations early and signals that existing debt may need to change.', effects:{liquidity:-2,confidence:2,viability:1,flexibility:4}, flags:['restructuring']}
+        ]},
+        { date:'2010-09-11', title:'Right-size the store network', prompt:'The physical footprint is costly. A smaller network may help the business, but rapid closures can hurt service and create one-time costs.', choices:[
+          {title:'Close selected loss-making stores', detail:'Cuts future operating costs, with near-term closure expense and weaker coverage.', effects:{liquidity:5,viability:7,confidence:-2}},
+          {title:'Ask landlords for concessions', detail:'Preserves locations if landlords agree, but relief may be limited or delayed.', effects:{liquidity:2,confidence:2,viability:2,flexibility:1}},
+          {title:'Keep most stores open', detail:'Protects reach and sales today while leaving the cost base largely unchanged.', effects:{liquidity:-4,viability:4,confidence:2}}
+        ]},
+        { date:'2010-09-16', title:'Choose a strategic path', prompt:'The deadline is close. Any transaction depends on real financing, diligence and agreement; no buyer or investor is assumed to be waiting.', choices:[
+          {title:'Explore a funded sale', detail:'A hypothetical buyer process may preserve operations, but only with committed funding and a viable agreement.', effects:{liquidity:-2,confidence:3,viability:1,flexibility:4}, flags:['saleTalks']},
+          {title:'Seek committed investor capital', detail:'Fresh capital could support a smaller plan, but it is not rescue money until committed.', effects:{liquidity:1,confidence:2,viability:3,flexibility:4}, flags:['capitalTalks']},
+          {title:'Prepare a smaller operating plan', detail:'Focuses on the strongest parts of the business; reduced scale can also cut revenue.', effects:{liquidity:3,confidence:-2,viability:6,flexibility:2}, flags:['smallerPlan']}
+        ]},
+        { date:'2010-09-23', title:'Make the final call', prompt:'The last decision date has arrived. An agreement only counts if earlier work created a credible, funded path.', choices:[
+          {title:'Complete a funded sale', detail:'Only available as an outcome if the earlier sale path and minimum conditions hold.', effects:{liquidity:2,confidence:2,viability:1,flexibility:2}, flags:['acquisitionAttempt']},
+          {title:'File a negotiated restructuring', detail:'A court-supervised Chapter 11 process can preserve operations, but it is still a bankruptcy filing.', effects:{liquidity:1,confidence:1,viability:1,flexibility:2}, flags:['restructureAttempt']},
+          {title:'Continue independently', detail:'Avoiding a liquidity agreement at the deadline risks exhausting the remaining cash runway.', effects:{liquidity:-27,confidence:-4,viability:1,flexibility:-3}}
+        ]}
+      ],
+      endings: {
+        acquisition: {title:'A sale closes, for now', text:'Your fictional sale path had enough support and liquidity to close. A transaction offers a short-term path for operations; it does not promise a lasting return to the company’s former scale.'},
+        stabilization: {title:'A smaller business stabilizes', text:'The company reaches the deadline with enough liquidity, operating viability and financing flexibility to continue on a smaller footing. This is a short-term stabilization, not a guarantee of long-term success.'},
+        restructuring: {title:'Chapter 11 restructuring begins', text:'The company enters a court-supervised Chapter 11 process with a negotiated plan and enough near-term support to keep working on a reorganization. This is a bankruptcy filing, even if operations continue.'},
+        collapse: {title:'The deadline arrives without a viable deal', text:'Liquidity or stakeholder support was not enough to sustain an independent plan. This fictional path ends in a crisis resolution; it does not imply one decision alone caused the historical filing.'},
+        immediate: {title:'The cash runway runs out', text:'Liquidity reached zero as the final decision arrived. The company could not meet near-term needs in this illustrative model.'}
+      },
+      rules: {acquisition:{flag:'acquisitionAttempt', allFlags:['saleTalks'], min:{liquidity:25,confidence:48,viability:38}}, stabilization:{min:{liquidity:35,confidence:48,viability:52,flexibility:38}}, restructuring:{flag:'restructureAttempt', anyFlags:['standstill','restructuring'], min:{liquidity:20,confidence:38,flexibility:25}}},
+      sources:[{label:'Blockbuster Inc. Form 8-K, filed September 23, 2010 (SEC)',url:'https://www.sec.gov/Archives/edgar/data/1085734/000119312510215765/d8k.htm'}]
+    },
+    {
+      id:'lehman', company:'Lehman Brothers Holdings Inc.', shortName:'Lehman Brothers', sector:'Investment bank · United States',
+      startDate:'2008-09-08', eventDate:'2008-09-15', eventLabel:'Chapter 11 filing',
+      historicalOutcome:'Lehman Brothers Holdings Inc. filed for Chapter 11 bankruptcy protection on September 15, 2008. The filing followed a rapidly worsening funding and confidence crisis. The broker-dealer and holding company had distinct legal and funding arrangements.',
+      briefing:'Wholesale funding depends on counterparties continuing to transact. Confidence is deteriorating while mortgage-related assets are difficult to value and sell quickly. A new strategy cannot solve a short-term funding crisis by itself.',
+      problem:'Preserve liquidity and confidence while testing whether any asset sale or private transaction can actually close.',
+      start:{liquidity:52,confidence:48,viability:55,flexibility:42},
+      pressure:[{liquidity:-4,confidence:-3,viability:-1,flexibility:-2},{liquidity:-5,confidence:-4,viability:-1,flexibility:-3},{liquidity:-6,confidence:-5,viability:-2,flexibility:-3},{liquidity:-6,confidence:-5,viability:-2,flexibility:-4},{liquidity:-5,confidence:-5,viability:-2,flexibility:-4}],
+      indicators:{liquidity:'Funding runway',confidence:'Counterparty confidence',viability:'Franchise viability',flexibility:'Collateral & options'},
+      rounds:[
+        {date:'2008-09-08',title:'Protect funding and collateral',prompt:'Funding markets are tightening. Moves that preserve collateral can stabilize cash, but may shrink the assets available for other uses.',choices:[
+          {title:'Conserve cash and collateral',detail:'Tightens liquidity controls and slows new commitments, but can signal defensive strain.',effects:{liquidity:8,confidence:-2,viability:-2,flexibility:2}},
+          {title:'Pledge more collateral for funding',detail:'May secure near-term funding if counterparties accept the collateral; fewer assets remain unencumbered.',effects:{liquidity:10,confidence:1,flexibility:-8}},
+          {title:'Maintain normal activity',detail:'Supports the franchise and counterparties, but consumes scarce funding.',effects:{liquidity:-5,confidence:3,viability:3}}
+        ]},
+        {date:'2008-09-10',title:'Consider asset sales',prompt:'A sale can generate liquidity, but distressed or rushed sales may reduce value and confidence. There is no guaranteed buyer.',choices:[
+          {title:'Sell liquid assets first',detail:'Raises cash with less disruption, but uses assets that could support future funding.',effects:{liquidity:8,confidence:1,flexibility:-5}},
+          {title:'Market a larger asset portfolio',detail:'Could reduce risk if a transaction closes, but diligence and pricing take time.',effects:{liquidity:2,confidence:-1,viability:-1,flexibility:3},flags:['assetSale']},
+          {title:'Hold assets for better pricing',detail:'Avoids a distressed sale, while leaving funding needs exposed to market pressure.',effects:{liquidity:-5,confidence:-2,viability:2,flexibility:2}}
+        ]},
+        {date:'2008-09-12',title:'Keep counterparties engaged',prompt:'Counterparties can reduce exposure when they lose confidence. Accurate, frequent communication may help, but cannot replace funding.',choices:[
+          {title:'Share a credible liquidity plan',detail:'Clarifies collateral, cash controls and contingencies; credibility depends on execution.',effects:{liquidity:-1,confidence:7,flexibility:2},flags:['communication']},
+          {title:'Limit new commitments',detail:'Reduces near-term exposure, but may prompt counterparties to question the franchise.',effects:{liquidity:5,confidence:-4,viability:-2}},
+          {title:'Continue business as usual',detail:'Avoids a public signal of distress but leaves counterparties with less clarity.',effects:{liquidity:-4,confidence:-3,viability:2}}
+        ]},
+        {date:'2008-09-14',title:'Test private transaction options',prompt:'An acquisition or private capital deal would require willing counterparties, diligence, financing and operational continuity. None is guaranteed.',choices:[
+          {title:'Negotiate a contingent acquisition',detail:'Pursue a buyer only if financing and support can be secured; a proposal alone is not a rescue.',effects:{liquidity:-2,confidence:3,flexibility:4},flags:['buyerTalks']},
+          {title:'Seek private capital',detail:'New capital could add room, but discussions count only if an investor commits on workable terms.',effects:{liquidity:1,confidence:1,flexibility:3},flags:['capitalTalks']},
+          {title:'Prepare an orderly restructuring',detail:'Builds a legal and operational contingency, though preparation may weaken confidence.',effects:{liquidity:-1,confidence:-2,viability:1,flexibility:4},flags:['restructuring']}
+        ]},
+        {date:'2008-09-15',title:'Resolve the funding crisis',prompt:'The deadline is here. A private deal depends on completed negotiations and credible resources. There is no assumed public rescue.',choices:[
+          {title:'Close a funded acquisition',detail:'Only a previously pursued deal with minimum confidence and liquidity can qualify.',effects:{liquidity:1,confidence:2,viability:1,flexibility:1},flags:['acquisitionAttempt']},
+          {title:'Enter formal restructuring',detail:'A court process may organize claims, but it cannot by itself restore wholesale funding.',effects:{liquidity:0,confidence:1,viability:0,flexibility:2},flags:['restructureAttempt']},
+          {title:'Continue independently',detail:'Without a funding transaction at the deadline, unresolved outflows can exhaust the remaining liquidity.',effects:{liquidity:-10,confidence:-5,viability:1,flexibility:-3}}
+        ]}
+      ],
+      endings:{
+        acquisition:{title:'A private transaction closes',text:'The fictional acquisition path had the liquidity and counterparty support to meet its conditions. This alternate outcome is illustrative; no real buyer is claimed to have been certain to complete a deal.'},
+        stabilization:{title:'Funding stabilizes temporarily',text:'Liquidity, confidence and flexibility remain above the model’s thresholds. The firm has bought time, not eliminated its underlying risks.'},
+        restructuring:{title:'A court-supervised restructuring begins',text:'A negotiated restructuring path has enough liquidity and support to begin. This does not claim that a court process alone could have restored the firm.'},
+        collapse:{title:'Funding and confidence give way',text:'The firm reaches the filing date without enough liquidity or credible support to continue independently. This is an illustrative resolution, not a claim that one decision determined the historical outcome.'},
+        immediate:{title:'Funding liquidity is exhausted',text:'The simplified liquidity measure reached zero as the final decision arrived. The firm cannot meet the model’s near-term funding needs.'}
+      },
+      rules:{acquisition:{flag:'acquisitionAttempt',allFlags:['buyerTalks'],min:{liquidity:24,confidence:42,flexibility:22}},stabilization:{min:{liquidity:30,confidence:35,viability:45,flexibility:24}},restructuring:{flag:'restructureAttempt',anyFlags:['restructuring'],min:{liquidity:18,confidence:32,flexibility:22}}},
+      sources:[{label:'Financial Crisis Inquiry Commission, report chapter: September 2008: The Bankruptcy of Lehman',url:'https://fcic.law.stanford.edu/report'},{label:'Financial Crisis Inquiry Commission, September 15, 2008 chronology',url:'https://fcic.law.stanford.edu/'}]
+    },
+    {
+      id:'svb',company:'Silicon Valley Bank',shortName:'Silicon Valley Bank',sector:'Commercial bank · Santa Clara, California',
+      startDate:'2023-03-03',eventDate:'2023-03-10',eventLabel:'Closure and FDIC receivership',
+      historicalOutcome:'On March 10, 2023, California’s banking regulator closed Silicon Valley Bank and appointed the FDIC as receiver. The bank is distinct from its holding company. This was a bank closure and receivership, not a Chapter 11 filing.',
+      briefing:'The bank has a concentrated depositor base, interest-rate exposure and securities losses that limit flexibility. Deposits are obligations to customers, not discretionary corporate cash. A rapid loss of confidence can turn liquidity concerns into a run.',
+      problem:'Plan for liquidity and communicate honestly while respecting that regulators, depositors and investors make independent decisions.',
+      start:{liquidity:56,confidence:52,viability:59,flexibility:46},
+      pressure:[{liquidity:-3,confidence:-2,viability:-1,flexibility:-1},{liquidity:-4,confidence:-3,viability:-1,flexibility:-2},{liquidity:-6,confidence:-5,viability:-1,flexibility:-3},{liquidity:-7,confidence:-7,viability:-2,flexibility:-4},{liquidity:-8,confidence:-8,viability:-2,flexibility:-5}],
+      indicators:{liquidity:'Available bank liquidity',confidence:'Depositor confidence',viability:'Core operations',flexibility:'Funding options'},
+      rounds:[
+        {date:'2023-03-03',title:'Build a liquidity contingency',prompt:'A bank must be ready for outflows without treating customer deposits as spare cash. Prepare funding channels and collateral plans before they are urgently needed.',choices:[
+          {title:'Map outflow scenarios and liquidity',detail:'Prepares operational responses and funding needs, while consuming management time.',effects:{liquidity:3,confidence:3,flexibility:3,viability:-1}},
+          {title:'Secure eligible borrowing capacity',detail:'Builds access to secured funding if approved and collateral is available; encumbers assets.',effects:{liquidity:8,confidence:1,flexibility:-6},flags:['securedFunding']},
+          {title:'Keep the current plan',detail:'Avoids disruption today but leaves less preparation for rapid outflows.',effects:{liquidity:-2,confidence:-1,viability:2}}
+        ]},
+        {date:'2023-03-05',title:'Address interest-rate exposure',prompt:'Selling securities may produce cash quickly but can realize losses. Borrowing can preserve assets while adding collateral and repayment constraints.',choices:[
+          {title:'Sell a limited securities portfolio',detail:'Raises liquidity while realizing losses and reducing future earnings assets.',effects:{liquidity:7,confidence:-2,viability:-3,flexibility:1}},
+          {title:'Borrow against eligible assets',detail:'Avoids an immediate sale but uses collateral and depends on access to a facility.',effects:{liquidity:5,confidence:1,flexibility:-5},flags:['securedFunding']},
+          {title:'Retain assets and hedge exposure',detail:'May preserve future value but does not create much immediate liquidity.',effects:{liquidity:-2,confidence:1,viability:2,flexibility:3}}
+        ]},
+        {date:'2023-03-07',title:'Communicate with stakeholders',prompt:'Depositors and investors need accurate information. A message cannot guarantee that depositors will stay or that a capital raise will succeed.',choices:[
+          {title:'Give a clear liquidity update',detail:'Explains risks and actions candidly; disclosures can also heighten scrutiny.',effects:{liquidity:-1,confidence:5,flexibility:1},flags:['transparentPlan']},
+          {title:'Announce a capital effort',detail:'Could improve confidence only if investors commit; an announcement is not secured capital.',effects:{liquidity:-1,confidence:-1,flexibility:2},flags:['capitalEffort']},
+          {title:'Limit communication',detail:'Avoids a detailed public signal but leaves stakeholders to fill gaps with uncertainty.',effects:{liquidity:0,confidence:-6,flexibility:-1}}
+        ]},
+        {date:'2023-03-09',title:'Pursue capital or a strategic option',prompt:'Any capital raise or transaction requires committed investors, diligence and regulatory steps. A hoped-for deal cannot cover immediate outflows.',choices:[
+          {title:'Seek committed private capital',detail:'Potentially strengthens the balance sheet if funded; no commitment is assumed.',effects:{liquidity:1,confidence:3,viability:1,flexibility:3},flags:['capitalTalks']},
+          {title:'Explore a regulated acquisition',detail:'A hypothetical acquirer must have the capacity and approvals to transact; discussions do not stop a run.',effects:{liquidity:-1,confidence:2,flexibility:3},flags:['buyerTalks']},
+          {title:'Prioritize contingency execution',detail:'Focuses on operational readiness for outflows but cannot create depositor confidence alone.',effects:{liquidity:2,confidence:-1,viability:1,flexibility:2},flags:['contingency']}
+        ]},
+        {date:'2023-03-10',title:'Respond to the final outflow pressure',prompt:'The bank faces a fast-moving liquidity event. Management cannot direct regulators or guarantee deposit insurance, and depositor funds are not a discretionary reserve.',choices:[
+          {title:'Complete a funded acquisition',detail:'Only a previously explored and approved transaction with adequate liquidity and confidence qualifies.',effects:{liquidity:1,confidence:2,viability:1,flexibility:1},flags:['acquisitionAttempt']},
+          {title:'Stabilize with secured funding',detail:'Requires previously arranged access, sufficient eligible collateral and depositor confidence.',effects:{liquidity:4,confidence:1,flexibility:-3},flags:['fundingAttempt']},
+          {title:'Continue without new funding',detail:'Without new funding at the deadline, deposit outflows may exhaust the remaining available liquidity.',effects:{liquidity:-22,confidence:-5,viability:-1,flexibility:-3}}
+        ]}
+      ],
+      endings:{
+        acquisition:{title:'A regulated acquisition closes',text:'In this fictional path, a capable counterparty and necessary approvals aligned before liquidity failed. It is an alternate scenario, not a claim that any real rescue was guaranteed.'},
+        stabilization:{title:'Liquidity stabilizes temporarily',text:'The bank retains enough liquidity, depositor confidence and funding flexibility to continue in this model. This is temporary stabilization, not a guarantee of long-term safety.'},
+        restructuring:{title:'Temporary stabilization through secured funding',text:'Arranged secured funding and minimum confidence conditions provide short-term room to manage outflows. This does not promise that depositors will stay or regulators will approve any further action.'},
+        collapse:{title:'The bank is closed and placed in receivership',text:'The scenario reaches the historical event without adequate liquidity and confidence. On March 10, 2023, the bank was closed and the FDIC was appointed receiver. This was not a Chapter 11 bankruptcy.'},
+        immediate:{title:'Liquidity needs exceed available resources',text:'Available liquidity reached zero as the final decision arrived. The bank cannot meet outflows; regulators, not the CEO, determine any closure or receivership.'}
+      },
+      rules:{acquisition:{flag:'acquisitionAttempt',allFlags:['buyerTalks'],min:{liquidity:28,confidence:38,flexibility:25}},stabilization:{min:{liquidity:30,confidence:36,viability:45,flexibility:28}},restructuring:{flag:'fundingAttempt',anyFlags:['securedFunding'],min:{liquidity:24,confidence:38,flexibility:18}}},
+      sources:[{label:'FDIC, 2023 Annual Report: Silicon Valley Bank closure and receivership',url:'https://www.fdic.gov/about/financial-reports/reports/2023annualreport/2023-arfinal.pdf'},{label:'Federal Reserve, Review of the Supervision and Regulation of Silicon Valley Bank',url:'https://www.federalreserve.gov/newsevents/pressreleases/bcreg20230428a.htm'}]
+    }
+  ];
+  if (typeof module !== 'undefined' && module.exports) module.exports = scenarios;
+  root.CorporateCountdownScenarios = scenarios;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+  <script>
+(function (root) {
+  const METRICS = ['liquidity','confidence','viability','flexibility'];
+  function clamp(n) { return Math.max(0, Math.min(100, n)); }
+  function makeState(scenario) {
+    return { scenarioId:scenario.id, round:0, scores:{...scenario.start}, flags:[], history:[], ended:null };
+  }
+  function daysBetween(a,b) {
+    const start = Date.parse(a+'T00:00:00Z'), end = Date.parse(b+'T00:00:00Z');
+    return Math.max(0, Math.round((end-start)/86400000));
+  }
+  function meets(scores, minimums={}) { return Object.keys(minimums).every(k => scores[k] >= minimums[k]); }
+  function hasFlags(flags, rule) {
+    if (rule.flag && !flags.includes(rule.flag)) return false;
+    if (rule.allFlags && !rule.allFlags.every(f => flags.includes(f))) return false;
+    if (rule.anyFlags && !rule.anyFlags.some(f => flags.includes(f))) return false;
+    return true;
+  }
+  function resolve(scenario, state) {
+    const r=scenario.rules, s=state.scores, f=state.flags;
+    if (s.liquidity <= 0) return 'immediate';
+    if (hasFlags(f,r.acquisition) && meets(s,r.acquisition.min)) return 'acquisition';
+    if (meets(s,r.stabilization.min)) return 'stabilization';
+    if (hasFlags(f,r.restructuring) && meets(s,r.restructuring.min)) return 'restructuring';
+    return 'collapse';
+  }
+  function choose(scenario, state, choiceIndex) {
+    if (state.ended) throw new Error('This run has ended. Start a new run to play again.');
+    const round = scenario.rounds[state.round];
+    if (!round || !Number.isInteger(choiceIndex) || choiceIndex < 0 || choiceIndex >= round.choices.length) throw new Error('Choose one of the available options.');
+    const choice=round.choices[choiceIndex], before={...state.scores};
+    for (const k of METRICS) state.scores[k] = clamp((state.scores[k] || 0) + (choice.effects[k] || 0) + (scenario.pressure[state.round][k] || 0));
+    for (const flag of (choice.flags || [])) if (!state.flags.includes(flag)) state.flags.push(flag);
+    const record={round:state.round+1,date:round.date,title:round.title,choice:choice.title,detail:choice.detail,before,after:{...state.scores}};
+    state.history.push(record); state.round++;
+    if (state.scores.liquidity <= 0 || state.round >= scenario.rounds.length) state.ended=resolve(scenario,state);
+    return record;
+  }
+  function simulate(scenario, picks) {
+    const state=makeState(scenario);
+    for (const pick of picks) { if (state.ended) break; choose(scenario,state,pick); }
+    return state;
+  }
+  const api={METRICS,clamp,makeState,daysBetween,choose,resolve,simulate};
+  if (typeof module !== 'undefined' && module.exports) module.exports=api;
+  root.CorporateCountdownEngine=api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const scenarios=window.CorporateCountdownScenarios, Engine=window.CorporateCountdownEngine;
+  const app=document.getElementById('app'), announcer=document.getElementById('announcer');
+  let state=null, current=null;
+  const fmtDate=(date, opts={month:'long',day:'numeric',year:'numeric'})=>new Date(date+'T12:00:00').toLocaleDateString('en-US',opts);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function announce(s){announcer.textContent=''; window.setTimeout(()=>announcer.textContent=s,30);}
+  function goHome(){state=null;current=null;renderHome();}
+  function renderHome(){
+    app.innerHTML=`<section class="hero"><div class="eyebrow">A FIVE-DECISION CRISIS SIMULATION</div><h1>Time is running out.<br><em>Rewrite history.</em></h1><p class="hero-copy">Step into the executive seat days before a real corporate crisis. Make five hard calls. See how your choices change the company’s final hours.</p><div class="hero-meta"><span>3–5 MINUTES</span><span>NO ACCOUNTS</span><span>PLAYS OFFLINE</span></div></section>
+      <section class="section-heading"><div><div class="eyebrow">CHOOSE A CAMPAIGN</div><h2>Which crisis will you take on?</h2></div><p>Every scenario ends on the date of the historical event.</p></section>
+      <div class="campaigns">${scenarios.map((s,i)=>`<article class="campaign-card"><div class="card-top"><span class="case-number">0${i+1} / 03</span><span class="event-chip">${esc(s.eventLabel)}</span></div><h3>${esc(s.shortName)}</h3><p class="sector">${esc(s.sector)}</p><p class="card-copy">${esc(s.problem)}</p><div class="card-bottom"><div><span class="micro-label">CRISIS DATE</span><strong>${fmtDate(s.eventDate,{month:'short',day:'numeric',year:'numeric'})}</strong></div><button class="button button-dark" data-start="${esc(s.id)}">Review brief <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>
+      <section class="how-strip"><span class="eyebrow">HOW TO PLAY</span><p>Read the brief, then choose one of three actions on each date. Scores are illustrative signals, not real financial data. Your decisions advance the clock; there is no real-time timer.</p><span class="how-arrow" aria-hidden="true">↓</span></section>`;
+    app.querySelectorAll('[data-start]').forEach(btn=>btn.addEventListener('click',()=>renderBrief(scenarios.find(s=>s.id===btn.dataset.start))));
+  }
+  function renderBrief(s){current=s;app.innerHTML=`<div class="back-row"><button class="text-button" id="back-home">← All campaigns</button><span class="eyebrow">SCENARIO BRIEFING</span></div><section class="brief-layout"><div class="brief-main"><div class="eyebrow">${esc(s.sector)}</div><h1 class="brief-title">${esc(s.company)}</h1><p class="brief-sub">The countdown begins ${fmtDate(s.startDate)}. The historical event is dated ${fmtDate(s.eventDate)}.</p><div class="brief-box"><span class="micro-label">WHAT’S HAPPENING</span><p>${esc(s.briefing)}</p></div><div class="brief-box muted-box"><span class="micro-label">YOUR OBJECTIVE</span><p>${esc(s.problem)}</p></div><div class="disclaimer"><strong>What the scores mean</strong><p>Liquidity, confidence, viability and funding flexibility are illustrative 0–100 indicators. They are not historical financial figures or a predictive model. A result is a fictional short-term path, not proof that the crisis could have been prevented.</p></div><button class="button button-accent button-large" id="begin">Start the countdown <span aria-hidden="true">→</span></button></div><aside class="brief-aside"><div class="timeline-card"><span class="micro-label">HISTORICAL REFERENCE</span><strong>${fmtDate(s.eventDate,{month:'long',day:'numeric',year:'numeric'})}</strong><span class="event-label">${esc(s.eventLabel)}</span><div class="timeline-line"><i></i><i></i><i></i><i></i><i></i></div><span class="timeline-caption">5 decisions · fictional scenario dates</span></div><p class="aside-note">The historical event is shown whatever happens in your run. The counterfactual choices and outcomes are made for the game.</p></aside></section>`;
+    document.getElementById('back-home').addEventListener('click',goHome); document.getElementById('begin').addEventListener('click',()=>{state=Engine.makeState(s);renderRound();}); announce(`${s.company} briefing. Historical event: ${s.eventLabel} on ${fmtDate(s.eventDate)}.`);
+  }
+  function scoreClass(n){return n>=60?'good':n>=35?'watch':'low';}
+  function renderRound(){
+    if(state.ended){renderResult();return;}
+    const s=current, i=state.round, r=s.rounds[i], days=Engine.daysBetween(r.date,s.eventDate), last=state.history.at(-1);
+    const scores=Object.entries(s.indicators).map(([key,label])=>`<div class="metric"><div class="metric-head"><span>${esc(label)}</span><strong class="${scoreClass(state.scores[key])}">${state.scores[key]}<small>/100</small></strong></div><div class="meter" role="img" aria-label="${esc(label)}: ${state.scores[key]} out of 100"><span class="${scoreClass(state.scores[key])}" style="width:${state.scores[key]}%"></span></div></div>`).join('');
+    app.innerHTML=`<div class="game-top"><button class="text-button" id="exit-run">← Exit scenario</button><span class="company-label">${esc(current.shortName)}</span></div><div class="countdown-banner"><div><span class="micro-label">FICTIONAL DECISION DATE</span><strong>${fmtDate(r.date)}</strong></div><div class="countdown"><span class="micro-label">TIME TO HISTORICAL EVENT</span><strong>${days} <small>${days===1?'DAY':'DAYS'}</small></strong></div><div class="round-count"><span class="micro-label">DECISION</span><strong>0${i+1}<small> / 05</small></strong></div></div><div class="progress-track" aria-label="Decision ${i+1} of 5"><span style="width:${(i/5)*100}%"></span></div>
+      <section class="decision-layout"><div class="decision-main"><div class="eyebrow">DECISION ${i+1} · ${esc(current.shortName.toUpperCase())}</div><h1>${esc(r.title)}</h1><p class="decision-prompt">${esc(r.prompt)}</p>${last?`<div class="previous-choice"><span class="micro-label">LAST MOVE</span><strong>${esc(last.choice)}</strong><p>${esc(last.detail)}</p></div>`:''}<div class="choices-label"><span class="micro-label">CHOOSE YOUR MOVE</span><span>One decision · consequences apply immediately</span></div><div class="choices">${r.choices.map((c,j)=>`<button class="choice" data-choice="${j}"><span class="choice-index">0${j+1}</span><span class="choice-text"><strong>${esc(c.title)}</strong><span>${esc(c.detail)}</span></span><span class="choice-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></div><aside class="score-panel"><div class="panel-title"><span class="eyebrow">COMPANY PULSE</span><span class="illustrative">ILLUSTRATIVE</span></div><p>Higher readings indicate more room to respond.</p>${scores}<div class="score-key"><span><i class="key-dot good"></i>More resilient</span><span><i class="key-dot watch"></i>Under pressure</span><span><i class="key-dot low"></i>Critical</span></div></aside></section>`;
+    document.getElementById('exit-run').addEventListener('click',goHome);
+    app.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{const record=Engine.choose(current,state,Number(btn.dataset.choice)); announce(`Decision ${record.round}: ${record.choice}.`); renderRound();}));
+    announce(`Decision ${i+1} of 5. ${r.title}. ${days} days until the historical event.`);
+  }
+  function resultText(outcome){const hist=current.history.map(h=>`${h.round}. ${h.date}: ${h.choice}`).join('\n');return `Corporate Countdown — ${current.company}\nResult: ${outcome.title}\n${outcome.text}\nFinal indicators: Liquidity ${state.scores.liquidity}/100; Confidence ${state.scores.confidence}/100; Viability ${state.scores.viability}/100; Funding flexibility ${state.scores.flexibility}/100.\nYour decisions:\n${hist}\nHistorical event: ${current.eventLabel}, ${fmtDate(current.eventDate)}. ${current.historicalOutcome}`;}
+  function renderResult(){
+    const key=state.ended, outcome=current.endings[key], label=key==='immediate'?'EARLY COLLAPSE':key==='collapse'?'HISTORICAL-TYPE OUTCOME':key==='restructuring'?'RESTRUCTURING':'ALTERNATE OUTCOME';
+    const metricCards=Object.entries(current.indicators).map(([k,l])=>`<div class="result-metric"><span>${esc(l)}</span><strong class="${scoreClass(state.scores[k])}">${state.scores[k]}<small>/100</small></strong></div>`).join('');
+    const records=state.history.map(h=>`<li><span class="history-date">${fmtDate(h.date,{month:'short',day:'numeric'})}</span><div><strong>${esc(h.choice)}</strong><p>${esc(h.detail)}</p></div></li>`).join('');
+    app.innerHTML=`<div class="result-head"><div class="eyebrow">THE COUNTDOWN IS OVER · ${esc(label)}</div><h1>${esc(outcome.title)}</h1><p>${esc(outcome.text)}</p></div><section class="result-grid"><div class="result-card"><div class="panel-title"><span class="eyebrow">FINAL INDICATORS</span><span class="illustrative">0–100 · ILLUSTRATIVE</span></div><div class="result-metrics">${metricCards}</div><div class="historical-box"><span class="micro-label">WHAT ACTUALLY HAPPENED</span><p><strong>${esc(current.eventLabel)} · ${fmtDate(current.eventDate)}</strong></p><p>${esc(current.historicalOutcome)}</p></div></div><div class="history-card"><div class="eyebrow">YOUR DECISIONS</div><ol>${records}</ol></div></section><div class="result-actions"><button class="button button-accent" id="replay">Replay this campaign <span aria-hidden="true">↻</span></button><button class="button button-outline" id="choose-company">Choose another company</button><button class="text-button copy-button" id="copy-result">Copy result</button></div><div class="copy-fallback" id="copy-area" hidden><label for="result-summary">Select and copy your result</label><textarea id="result-summary" readonly rows="8"></textarea></div><details class="source-details"><summary>Historical source notes</summary><p>Historical facts are summarized from the linked public records. Game choices, indicators and alternate outcomes are illustrative.</p><ul>${current.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.label)}</a></li>`).join('')}</ul></details>`;
+    document.getElementById('replay').addEventListener('click',()=>{state=Engine.makeState(current);renderRound();}); document.getElementById('choose-company').addEventListener('click',goHome);
+    document.getElementById('copy-result').addEventListener('click',async()=>{const content=resultText(outcome);try{await navigator.clipboard.writeText(content);announce('Result copied to clipboard.');document.getElementById('copy-result').textContent='Copied ✓';}catch(_){const box=document.getElementById('copy-area'),ta=document.getElementById('result-summary');box.hidden=false;ta.value=content;ta.focus();ta.select();announce('Clipboard unavailable. Result selected below; copy it with your keyboard.');}});
+    announce(`Run complete. ${outcome.title}. Historical event: ${current.eventLabel}.`);
+  }
+  renderHome();
+})();
+
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Corporate Countdown home"><span class="mark">CC</span><span>Corporate<br>Countdown</span></a>
+    <div class="top-note"><span class="live-dot" aria-hidden="true"></span> HISTORICAL COUNTERFACTUALS</div>
+  </header>
+  <main id="app" class="shell" aria-live="off"></main>
+  <footer class="footer">Independent historical counterfactual game. Scores and alternative outcomes are illustrative. Not affiliated with the companies depicted.</footer>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
