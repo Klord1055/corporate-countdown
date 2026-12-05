@@ -37,7 +37,7 @@
       comparison: 'In reality weekend negotiations failed to produce a pre-filing rescue. The later Barclays transaction covered selected operations.',
       question: 'What would you have disclosed to your board before asking it to approve a deal, and how much time would you have allowed before switching plans?',
       sources: [
-        ['Financial Crisis Inquiry Commission, The Bankruptcy of Lehman', 'https://fcic.law.stanford.edu/report'],
+        ['Financial Crisis Inquiry Commission, The Bankruptcy of Lehman', 'https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=353'],
         ['Federal Reserve testimony, Lessons from the Failure of Lehman Brothers', 'https://www.federalreserve.gov/newsevents/testimony/bernanke20100420a.htm'],
         ['SEC testimony on the Lehman Brothers examiner’s report', 'https://www.sec.gov/newsroom/speeches-statements/ts042010mls-testimony-concerning-lehman-brothers-examiners-report']
       ]
