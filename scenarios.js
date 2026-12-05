@@ -91,7 +91,7 @@
         immediate:{title:'Funding liquidity is exhausted',text:'The simplified liquidity measure reached zero as the final decision arrived. The firm cannot meet the model’s near-term funding needs.'}
       },
       rules:{acquisition:{flag:'acquisitionAttempt',allFlags:['buyerTalks'],min:{liquidity:24,confidence:42,flexibility:22}},stabilization:{min:{liquidity:30,confidence:35,viability:45,flexibility:24}},restructuring:{flag:'restructureAttempt',anyFlags:['restructuring'],min:{liquidity:18,confidence:32,flexibility:22}}},
-      sources:[{label:'Financial Crisis Inquiry Commission, report chapter: September 2008: The Bankruptcy of Lehman',url:'https://fcic.law.stanford.edu/report'},{label:'Financial Crisis Inquiry Commission, September 15, 2008 chronology',url:'https://fcic.law.stanford.edu/'}]
+      sources:[{label:'Financial Crisis Inquiry Commission, report chapter: September 2008: The Bankruptcy of Lehman',url:'https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=353'},{label:'U.S. Bankruptcy Court, September 15, 2008 filing date',url:'https://www.govinfo.gov/content/pkg/USCOURTS-nysb-1_08-ap-01753/pdf/USCOURTS-nysb-1_08-ap-01753-0.pdf#page=3'}]
     },
     {
       id:'svb',company:'Silicon Valley Bank',shortName:'Silicon Valley Bank',sector:'Commercial bank · Santa Clara, California',
