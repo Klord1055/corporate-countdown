@@ -8,7 +8,8 @@ The sources below support the historical event dates and broad framing used in t
 
 ## Lehman Brothers Holdings Inc.
 
-- **Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report**, Chapter 18, “September 2008: The Bankruptcy of Lehman,” and the commission’s September 15, 2008 chronology. The chronology records Lehman Brothers Holdings Inc.’s Chapter 11 filing on September 15, 2008. [Report and chapters](https://fcic.law.stanford.edu/report) · [Commission chronology](https://fcic.law.stanford.edu/) — report chapter and date checked against the commission’s public pages.
+- **Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report.** Chapter 18 examines Lehman’s collapse and the efforts to arrange a private rescue before it filed for bankruptcy. [Chapter 18 in the official government edition](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=353)
+- **U.S. Bankruptcy Court for the Southern District of New York, Lehman Brothers Holdings Inc. v. Bank of America, N.A.** The court’s opinion records that Lehman Brothers Holdings Inc. filed its Chapter 11 petition on September 15, 2008. [Court opinion, page 2, footnote 2](https://www.govinfo.gov/content/pkg/USCOURTS-nysb-1_08-ap-01753/pdf/USCOURTS-nysb-1_08-ap-01753-0.pdf#page=3)
 
 ## Silicon Valley Bank
 
