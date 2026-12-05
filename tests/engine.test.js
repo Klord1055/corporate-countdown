@@ -98,7 +98,7 @@ test('single-file launch copy exactly matches source and embeds no local depende
   const scripts=[...standalone.matchAll(/<script>\s*([\s\S]*?)\s*<\/script>/g)].map(m=>m[1].trim());
   assert.ok(style,'standalone styles are embedded');
   assert.equal(style[1].trim(),fs.readFileSync(path.join(root,'styles.css'),'utf8').trim());
-  assert.deepEqual(scripts,['scenarios.js','engine.js','app.js'].map(file=>fs.readFileSync(path.join(root,file),'utf8').trim()));
+  assert.deepEqual(scripts,['scenarios.js','engine.js','debriefs.js','app.js'].map(file=>fs.readFileSync(path.join(root,file),'utf8').trim()));
   assert.doesNotMatch(standalone,/<script[^>]+src=/i);
   assert.doesNotMatch(standalone,/<link[^>]+href="styles\.css"/i);
 });
