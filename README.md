@@ -15,7 +15,7 @@ No setup, extraction, account, installation or internet connection is needed. If
 
 Choose a campaign, read its briefing, then select one of three actions on each of five dates. The choice effects and daily pressure change Liquidity, Stakeholder Confidence, Business Viability and Funding Flexibility. A higher score means more room to respond. Decisions are not timed in real time.
 
-The cover and campaign scenes use retro low-poly 3D artwork. Each briefing introduces a fictional executive you play as.
+The cover and campaign scenes use retro low-poly 3D artwork. Each briefing introduces a fictional executive you play as. Every ending includes an offline historical debrief with primary source links, practical governance lessons, and a reflection tied to the last decision.
 
 ## Campaigns and outcomes
 
@@ -42,7 +42,7 @@ Scores are fictional 0–100 indicators. They are not real historical financial 
 Node.js is required only to run the tests. No package manager or dependencies are needed.
 
 ```sh
-node --test tests/engine.test.js
+node --test tests/*.test.js
 ```
 
 The tests cover scenario structure, independent starting state, choice validation and effects, countdown dates, score bounds, immediate failure, prerequisites, replay and complete decision-tree enumeration (243 choice sequences per campaign).
@@ -66,7 +66,7 @@ The game uses plain HTML, CSS and JavaScript. It has no backend, API calls, anal
 
 A public source repository is available at [Klord1055/corporate-countdown](https://github.com/Klord1055/corporate-countdown). No license is included, so reuse permissions remain subject to the owner's license choice and applicable third-party rights.
 
-A public source repository does not automatically provide a hosted game URL. Hosting has not been enabled. To publish a direct playable URL later, the repository owner can review GitHub Pages' current limits and deployment method, then open **Settings → Pages**, choose a publishing source for the `main` branch and repository root, and save. Do this only after approving the hosting and any associated deployment or usage implications. If Pages confirms a successful publication, the expected URL is `https://klord1055.github.io/corporate-countdown/`; until then, use the downloadable standalone HTML file. This repository has no project workflow files or runtime service dependencies.
+The standalone download is available now. The public browser deployment is pending. This game can be deployed through Cloudflare Pages Direct Upload using the static site files, with no GitHub integration, build workflow, or runtime services.
 
 Suggested post title: “I built a free browser game where you take over companies days before a crisis. Can you change corporate history?”
 
