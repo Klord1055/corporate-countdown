@@ -13,7 +13,16 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
-  <script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Corporate Countdown home"><span class="mark">CC</span><span>Corporate<br>Countdown</span></a>
+    <div class="top-note"><span class="live-dot" aria-hidden="true"></span> HISTORICAL COUNTERFACTUALS</div>
+  </header>
+  <main id="app" class="shell" aria-live="off"></main>
+  <footer class="footer">Independent historical counterfactual game. Scores and alternative outcomes are illustrative. Not affiliated with the companies depicted.</footer>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
 (function (root) {
   const scenarios = [
     {
@@ -161,7 +170,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
-  <script>
+<script>
 (function (root) {
   const METRICS = ['liquidity','confidence','viability','flexibility'];
   function clamp(n) { return Math.max(0, Math.min(100, n)); }
@@ -210,7 +219,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
-  <script>
+<script>
 (function () {
   'use strict';
   const scenarios=window.CorporateCountdownScenarios, Engine=window.CorporateCountdownEngine;
@@ -241,7 +250,7 @@
     app.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{const record=Engine.choose(current,state,Number(btn.dataset.choice)); announce(`Decision ${record.round}: ${record.choice}.`); renderRound();}));
     announce(`Decision ${i+1} of 5. ${r.title}. ${days} days until the historical event.`);
   }
-  function resultText(outcome){const hist=current.history.map(h=>`${h.round}. ${h.date}: ${h.choice}`).join('\n');return `Corporate Countdown — ${current.company}\nResult: ${outcome.title}\n${outcome.text}\nFinal indicators: Liquidity ${state.scores.liquidity}/100; Confidence ${state.scores.confidence}/100; Viability ${state.scores.viability}/100; Funding flexibility ${state.scores.flexibility}/100.\nYour decisions:\n${hist}\nHistorical event: ${current.eventLabel}, ${fmtDate(current.eventDate)}. ${current.historicalOutcome}`;}
+  function resultText(outcome){const hist=state.history.map(h=>`${h.round}. ${h.date}: ${h.choice}`).join('\n');return `Corporate Countdown — ${current.company}\nResult: ${outcome.title}\n${outcome.text}\nFinal indicators: Liquidity ${state.scores.liquidity}/100; Confidence ${state.scores.confidence}/100; Viability ${state.scores.viability}/100; Funding flexibility ${state.scores.flexibility}/100.\nYour decisions:\n${hist}\nHistorical event: ${current.eventLabel}, ${fmtDate(current.eventDate)}. ${current.historicalOutcome}`;}
   function renderResult(){
     const key=state.ended, outcome=current.endings[key], label=key==='immediate'?'EARLY COLLAPSE':key==='collapse'?'HISTORICAL-TYPE OUTCOME':key==='restructuring'?'RESTRUCTURING':'ALTERNATE OUTCOME';
     const metricCards=Object.entries(current.indicators).map(([k,l])=>`<div class="result-metric"><span>${esc(l)}</span><strong class="${scoreClass(state.scores[k])}">${state.scores[k]}<small>/100</small></strong></div>`).join('');
@@ -255,14 +264,5 @@
 })();
 
 </script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="wordmark" href="#home" aria-label="Corporate Countdown home"><span class="mark">CC</span><span>Corporate<br>Countdown</span></a>
-    <div class="top-note"><span class="live-dot" aria-hidden="true"></span> HISTORICAL COUNTERFACTUALS</div>
-  </header>
-  <main id="app" class="shell" aria-live="off"></main>
-  <footer class="footer">Independent historical counterfactual game. Scores and alternative outcomes are illustrative. Not affiliated with the companies depicted.</footer>
-  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
