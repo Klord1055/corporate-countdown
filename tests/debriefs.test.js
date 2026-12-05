@@ -44,14 +44,14 @@ function mountGame() {
   vm.runInNewContext(code, { document, window });
   return {
     read: () => html,
-    click(key) {
+    click(key, event) {
       assert.ok(handlers.has(key), 'Missing control: ' + key);
-      handlers.get(key)();
+      handlers.get(key)(event);
     }
   };
 }
 
-test('all 729 routes render the correct historical debrief and the actual final choice', () => {
+test('all 729 routes render the correct debrief, indicator reflection and final choice', () => {
   let checked = 0;
   for (const scenario of scenarios) {
     const lesson = debriefs[scenario.id];
@@ -75,13 +75,32 @@ test('all 729 routes render the correct historical debrief and the actual final 
       const result = game.read();
       assert.ok(result.includes('The Real World: What Actually Happened?'));
       assert.ok(result.includes(lesson.story), scenario.id);
+      const debriefStart = result.indexOf('id="debrief-title"');
+      assert.ok(debriefStart > result.indexOf('YOUR DECISIONS'));
+      assert.ok(debriefStart < result.indexOf('id="replay"'));
       const connection = result.split('class="debrief-connection"')[1].split('</div>')[0];
       assert.ok(connection.includes(expected.history.at(-1).choice.replaceAll('&', '&amp;')));
       assert.ok(connection.includes(scenario.endings[expected.ended].title));
+      const metric = connection.match(/data-reflection-metric="([^"]+)"/)[1];
+      assert.equal(expected.scores[metric], Math.min(...Object.values(expected.scores)));
+      assert.ok(connection.includes(`from ${scenario.start[metric]} to ${expected.scores[metric]}/100`));
       game.click('replay');
       assert.ok(!game.read().includes('id="debrief-title"'));
       checked++;
     }
   }
   assert.equal(checked, 729);
+});
+
+test('a double click cannot advance two rounds', () => {
+  const game = mountGame();
+  game.click('start:blockbuster');
+  game.click('begin');
+  game.click('choice:0', { detail:1 });
+  const secondRound = game.read();
+  assert.match(secondRound,/DECISION 2 · BLOCKBUSTER/);
+  game.click('choice:0', { detail:2 });
+  assert.equal(game.read(),secondRound);
+  game.click('choice:0', { detail:0 });
+  assert.match(game.read(),/DECISION 3 · BLOCKBUSTER/);
 });
