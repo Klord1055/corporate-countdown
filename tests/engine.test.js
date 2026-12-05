@@ -91,12 +91,14 @@ test('replay starts clean and scenarios cannot leak flags or scores',()=>{
   assert.deepEqual(other.scores,scenarios[1].start); assert.notEqual(other.scenarioId,replay.scenarioId);
 });
 
-test('single-file launch copy embeds its styles and scripts without local dependencies',()=>{
+test('single-file launch copy exactly matches source and embeds no local dependencies',()=>{
   const standalone=fs.readFileSync(path.join(__dirname,'..','Corporate_Countdown.html'),'utf8');
-  assert.match(standalone,/<style>[\s\S]*--paper:/);
-  assert.match(standalone,/CorporateCountdownScenarios/);
-  assert.match(standalone,/CorporateCountdownEngine/);
-  assert.match(standalone,/renderHome\(\)/);
+  const root=path.join(__dirname,'..');
+  const style=standalone.match(/<style>\s*([\s\S]*?)\s*<\/style>/);
+  const scripts=[...standalone.matchAll(/<script>\s*([\s\S]*?)\s*<\/script>/g)].map(m=>m[1].trim());
+  assert.ok(style,'standalone styles are embedded');
+  assert.equal(style[1].trim(),fs.readFileSync(path.join(root,'styles.css'),'utf8').trim());
+  assert.deepEqual(scripts,['scenarios.js','engine.js','app.js'].map(file=>fs.readFileSync(path.join(root,file),'utf8').trim()));
   assert.doesNotMatch(standalone,/<script[^>]+src=/i);
   assert.doesNotMatch(standalone,/<link[^>]+href="styles\.css"/i);
 });
