@@ -5,17 +5,62 @@
   let state=null, current=null;
   const fmtDate=(date, opts={month:'long',day:'numeric',year:'numeric'})=>new Date(date+'T12:00:00').toLocaleDateString('en-US',opts);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function focusHeading(){app.querySelector('h1')?.focus({preventScroll:true});}
+  const executiveRoles = {
+    blockbuster: 'Retail executive',
+    lehman: 'Investment bank executive',
+    svb: 'Regional bank executive'
+  };
+  function focusHeading(){
+    window.scrollTo(0, 0);
+    app.querySelector('h1')?.focus({preventScroll:true});
+  }
   function announce(s){announcer.textContent=''; window.setTimeout(()=>announcer.textContent=s,30);}
   function goHome(){state=null;current=null;renderHome();focusHeading();}
   function renderHome(){
-    app.innerHTML=`<section class="hero"><div class="eyebrow">A FIVE-DECISION CRISIS SIMULATION</div><h1 tabindex="-1">Time is running out.<br><em>Rewrite history.</em></h1><p class="hero-copy">Step into the executive seat days before a real corporate crisis. Make five hard calls. See how your choices change the company’s final hours.</p><div class="hero-meta"><span>3–5 MINUTES</span><span>NO ACCOUNTS</span><span>PLAYS OFFLINE</span></div></section>
-      <section class="section-heading"><div><div class="eyebrow">CHOOSE A CAMPAIGN</div><h2>Which crisis will you take on?</h2></div><p>Every scenario ends on the date of the historical event.</p></section>
-      <div class="campaigns">${scenarios.map((s,i)=>`<article class="campaign-card"><div class="card-top"><span class="case-number">0${i+1} / 03</span><span class="event-chip">${esc(s.eventLabel)}</span></div><h3>${esc(s.shortName)}</h3><p class="sector">${esc(s.sector)}</p><p class="card-copy">${esc(s.problem)}</p><div class="card-bottom"><div><span class="micro-label">CRISIS DATE</span><strong>${fmtDate(s.eventDate,{month:'short',day:'numeric',year:'numeric'})}</strong></div><button class="button button-dark" data-start="${esc(s.id)}">Review brief <span aria-hidden="true">↗</span></button></div></article>`).join('')}</div>
-      <section class="how-strip"><span class="eyebrow">HOW TO PLAY</span><p>Read the brief, then choose one of three actions on each date. Scores are illustrative signals, not real financial data. Your decisions advance the clock; there is no real-time timer.</p><span class="how-arrow" aria-hidden="true">↓</span></section>`;
+    app.innerHTML=`<section class="cover">
+      <div class="cover-content">
+        <h1 tabindex="-1">Corporate <span>Countdown</span></h1>
+        <p class="cover-tagline">You’re the CEO. Time is running out.</p>
+        <p class="cover-intro">Take charge days before a real corporate crisis. Make up to five decisions and see how your company fares.</p>
+        <div class="cover-actions">
+          <button class="button cover-play" id="play">Play <span aria-hidden="true">↓</span></button>
+          <span>3–5 minutes per campaign</span>
+        </div>
+      </div>
+    </section>
+    <section class="campaign-section" aria-labelledby="campaign-title">
+      <div class="section-heading"><h2 id="campaign-title" tabindex="-1">Choose a campaign</h2></div>
+      <div class="campaigns">${scenarios.map(s=>`
+        <article class="campaign-card" data-campaign="${esc(s.id)}">
+          <div class="campaign-scene" aria-hidden="true"></div>
+          <div class="campaign-copy">
+            <h3>${esc(s.shortName)}</h3>
+            <p class="sector">${esc(s.sector)}</p>
+            <p class="card-copy">${esc(s.problem)}</p>
+            <div class="card-bottom">
+              <div><span class="micro-label">CRISIS DATE</span><strong>${fmtDate(s.eventDate,{month:'short',day:'numeric',year:'numeric'})}</strong></div>
+              <button class="button button-dark" data-start="${esc(s.id)}" aria-label="Review brief for ${esc(s.shortName)}">Review brief <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </article>`).join('')}</div>
+      <div class="how-strip"><span class="eyebrow">HOW TO PLAY</span><p>Choose one action per decision. The clock advances with your choices, so you can take your time.</p></div>
+    </section>`;
+    document.getElementById('play').addEventListener('click',()=>{
+      const title=document.getElementById('campaign-title');
+      title.focus({preventScroll:true});
+      title.scrollIntoView({block:'start'});
+    });
     app.querySelectorAll('[data-start]').forEach(btn=>btn.addEventListener('click',()=>renderBrief(scenarios.find(s=>s.id===btn.dataset.start))));
   }
-  function renderBrief(s){current=s;app.innerHTML=`<div class="back-row"><button class="text-button" id="back-home">← All campaigns</button><span class="eyebrow">SCENARIO BRIEFING</span></div><section class="brief-layout"><div class="brief-main"><div class="eyebrow">${esc(s.sector)}</div><h1 class="brief-title" tabindex="-1">${esc(s.company)}</h1><p class="brief-sub">The countdown begins ${fmtDate(s.startDate)}. The historical event is dated ${fmtDate(s.eventDate)}.</p><div class="brief-box"><span class="micro-label">WHAT’S HAPPENING</span><p>${esc(s.briefing)}</p></div><div class="brief-box muted-box"><span class="micro-label">YOUR OBJECTIVE</span><p>${esc(s.problem)}</p></div><div class="disclaimer"><strong>What the scores mean</strong><p>Liquidity, confidence, viability and funding flexibility are illustrative 0–100 indicators. They are not historical financial figures or a predictive model. A result is a fictional short-term path, not proof that the crisis could have been prevented.</p></div><button class="button button-accent button-large" id="begin">Start the countdown <span aria-hidden="true">→</span></button></div><aside class="brief-aside"><div class="timeline-card"><span class="micro-label">HISTORICAL REFERENCE</span><strong>${fmtDate(s.eventDate,{month:'long',day:'numeric',year:'numeric'})}</strong><span class="event-label">${esc(s.eventLabel)}</span><div class="timeline-line"><i></i><i></i><i></i><i></i><i></i></div><span class="timeline-caption">5 decisions · fictional scenario dates</span></div><p class="aside-note">The historical event is shown whatever happens in your run. The counterfactual choices and outcomes are made for the game.</p></aside></section>`;
+  function renderBrief(s){current=s;app.innerHTML=`<div class="back-row"><button class="text-button" id="back-home">← All campaigns</button><span class="eyebrow">SCENARIO BRIEFING</span></div><section class="brief-layout"><div class="brief-main"><div class="eyebrow">${esc(s.sector)}</div><h1 class="brief-title" tabindex="-1">${esc(s.company)}</h1><p class="brief-sub">The countdown begins ${fmtDate(s.startDate)}. The historical event is dated ${fmtDate(s.eventDate)}.</p><div class="brief-box"><span class="micro-label">WHAT’S HAPPENING</span><p>${esc(s.briefing)}</p></div><div class="brief-box muted-box"><span class="micro-label">YOUR OBJECTIVE</span><p>${esc(s.problem)}</p></div><div class="disclaimer"><strong>What the scores mean</strong><p>Liquidity, confidence, viability and funding flexibility are illustrative 0–100 indicators. They are not historical financial figures or a predictive model. A result is a fictional short-term path, not proof that the crisis could have been prevented.</p></div><button class="button button-accent button-large" id="begin">Start the countdown <span aria-hidden="true">→</span></button></div><aside class="brief-aside" data-campaign="${esc(s.id)}">
+      <div class="executive-card">
+        <div class="executive-portrait" aria-hidden="true"></div>
+        <div class="executive-caption">
+          <span class="micro-label">FICTIONAL PLAYER CHARACTER</span>
+          <strong>${esc(executiveRoles[s.id])}</strong>
+        </div>
+      </div>
+      <div class="timeline-card"><span class="micro-label">HISTORICAL REFERENCE</span><strong>${fmtDate(s.eventDate,{month:'long',day:'numeric',year:'numeric'})}</strong><span class="event-label">${esc(s.eventLabel)}</span><div class="timeline-line"><i></i><i></i><i></i><i></i><i></i></div><span class="timeline-caption">5 decisions · fictional scenario dates</span></div><p class="aside-note">The historical event is shown whatever happens in your run. The counterfactual choices and outcomes are made for the game.</p></aside></section>`;
     document.getElementById('back-home').addEventListener('click',goHome); document.getElementById('begin').addEventListener('click',()=>{state=Engine.makeState(s);renderRound();}); focusHeading(); announce(`${s.company} briefing. Historical event: ${s.eventLabel} on ${fmtDate(s.eventDate)}.`);
   }
   function scoreClass(n){return n>=60?'good':n>=35?'watch':'low';}
@@ -39,5 +84,9 @@
     document.getElementById('copy-result').addEventListener('click',async()=>{const content=resultText(outcome);try{await navigator.clipboard.writeText(content);announce('Result copied to clipboard.');document.getElementById('copy-result').textContent='Copied ✓';}catch(_){const box=document.getElementById('copy-area'),ta=document.getElementById('result-summary');box.hidden=false;ta.value=content;ta.focus();ta.select();announce('Clipboard unavailable. Result selected below; copy it with your keyboard.');}});
     focusHeading(); announce(`Run complete. ${outcome.title}. Historical event: ${current.eventLabel}.`);
   }
+  document.querySelector('.wordmark').addEventListener('click', event=>{
+    event.preventDefault();
+    goHome();
+  });
   renderHome();
 })();
