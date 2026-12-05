@@ -8,6 +8,10 @@ The outcomes are fictional short-term scenarios. They do not claim that a crisis
 
 ## Play the full game
 
+[Play Corporate Countdown in your browser](https://corporate-countdown.pages.dev/).
+
+For an offline copy:
+
 1. [Download the complete game as one HTML file](https://raw.githubusercontent.com/Klord1055/corporate-countdown/main/Corporate_Countdown.html).
 2. Open `Corporate_Countdown.html` in your browser.
 
@@ -66,7 +70,7 @@ The game uses plain HTML, CSS and JavaScript. It has no backend, API calls, anal
 
 A public source repository is available at [Klord1055/corporate-countdown](https://github.com/Klord1055/corporate-countdown). No license is included, so reuse permissions remain subject to the owner's license choice and applicable third-party rights.
 
-The standalone download is available now. The public browser deployment is pending. This game can be deployed through Cloudflare Pages Direct Upload using the static site files, with no GitHub integration, build workflow, or runtime services.
+The live game is hosted as a static Cloudflare Pages site via Direct Upload, with no GitHub integration, build workflow, or runtime services.
 
 Suggested post title: “I built a free browser game where you take over companies days before a crisis. Can you change corporate history?”
 
